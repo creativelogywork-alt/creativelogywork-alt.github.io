@@ -19,6 +19,33 @@ a{color:#1a1814;text-decoration:none}a:hover{color:#e0582c}
 html.rv [data-reveal]:not(.rv-in){opacity:0}
 .rv-in{animation:rvIn .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--rvd,0s)}
 @keyframes rvIn{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
+.lp-cats{display:flex;flex-wrap:wrap;gap:8px}
+.lp-cat{box-sizing:border-box;min-height:44px;margin:0;padding:0 8px 0 18px;border-radius:999px;border:1.5px solid rgba(26,24,20,.2);background:transparent;color:#1a1814;font:500 14px 'Geist',sans-serif;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
+.lp-cat:hover{border-color:#1a1814}.lp-cat[aria-pressed=true]{background:#1a1814;border-color:#1a1814;color:#f3f0e8}
+.lp-catn{min-width:28px;box-sizing:border-box;text-align:center;font:500 12px 'Geist',sans-serif;padding:5px 8px;border-radius:999px;background:rgba(26,24,20,.08)}.lp-cat[aria-pressed=true] .lp-catn{background:#e0582c;color:#1a1814}
+.lp-main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:16px;align-items:stretch}
+.lp-stage{position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#1a1814;color:#f3f0e8;isolation:isolate}
+.lp-stage:hover{color:#f3f0e8}
+.lp-bg{position:absolute;inset:-40px;background-position:center;background-size:cover;filter:blur(30px) brightness(.45);z-index:-1}
+.lp-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:transform .9s cubic-bezier(.3,1,.4,1)}
+.lp-stage:hover>img{transform:scale(1.025)}
+.lp-chip{position:absolute;top:16px;left:16px;padding:7px 12px;border-radius:999px;background:#f3f0e8;color:#1a1814;font:500 11px 'Geist',sans-serif;letter-spacing:.04em}
+.lp-play{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 8px 0 20px;border-radius:999px;background:#e0582c;color:#1a1814;font:500 15px 'Geist',sans-serif;box-shadow:0 12px 30px rgba(26,24,20,.3);transition:background .3s}
+.lp-play b{width:34px;height:34px;border-radius:50%;background:#1a1814;color:#f3f0e8;display:flex;align-items:center;justify-content:center;font-weight:400;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.lp-stage:hover .lp-play{background:#f3f0e8}.lp-stage:hover .lp-play b{transform:rotate(45deg)}
+.lp-info{border-radius:24px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:18px;transition:background .5s,color .5s;min-width:0}
+.lp-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px 'Geist',sans-serif;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.lp-btn:hover{transform:translateY(-3px)}
+.lp-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lp-tab{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;margin:0;padding:8px 8px 12px;border-radius:18px;border:1.5px solid rgba(26,24,20,.14);background:transparent;color:#1a1814;font:inherit;text-align:left;transition:border-color .3s,background .3s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.lp-tab:hover{border-color:#1a1814;transform:translateY(-4px)}
+.lp-tab[aria-selected=true]{background:#1a1814;border-color:#1a1814;color:#f3f0e8}
+.lp-tab img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:11px;display:block;background:#e6e1d6}
+.lp-tabname{font:500 15px/1.2 'Geist',sans-serif;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-tabkind{font:400 12px/1.3 'Geist',sans-serif;padding:0 4px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#landing a:focus-visible,#landing button:focus-visible{outline:2px solid #e0582c;outline-offset:3px}
+@media (max-width:899px){.lp-main{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:699px){.lp-stage{aspect-ratio:4/3;border-radius:18px}.lp-play{font-size:14px;min-height:44px;right:12px;bottom:12px}.lp-chip{top:12px;left:12px}.lp-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.lp-cat{flex:none}.lp-tabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px}.lp-tab{flex:0 0 170px;scroll-snap-align:start}}
 @media (max-width:699px){[data-pipe]>div{padding-top:32px !important;padding-bottom:92px !important}[data-pipetext]{gap:16px !important}[data-pipetext] p{font-size:28px !important}}
 </style>
 </helmet>
@@ -136,6 +163,46 @@ html.rv [data-reveal]:not(.rv-in){opacity:0}
         </div>
       </div>
     </sc-for>
+  </div>
+</section>
+
+<section id="landing" style="padding:60px clamp(16px,3vw,40px) 120px">
+  <div data-reveal style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:0 clamp(4px,1vw,16px) 40px">
+    <h2 style="margin:0;font:500 clamp(56px,9vw,140px)/.92 'Geist',sans-serif;letter-spacing:-.03em">Landing <span style="color:#e0582c">pages</span></h2>
+    <span style="font:400 12px 'Geist',sans-serif;color:#6b665c;white-space:nowrap">{{ lpTotal }} live demos · click to try</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div data-reveal class="lp-cats" role="group" aria-label="Filter by business type">
+      <sc-for list="{{ lpCats }}" as="c" hint-placeholder-count="5"><button type="button" class="lp-cat" data-cursor="filter" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span>{{ c.label }}</span><span class="lp-catn">{{ c.n }}</span></button></sc-for>
+    </div>
+    <div data-reveal class="lp-main">
+      <a class="lp-stage" id="lp-panel" role="tabpanel" aria-labelledby="{{ lpCur.tabId }}" href="{{ lpCur.href }}" data-cursor="view demo ↗" aria-label="View the {{ lpCur.name }} demo">
+        <span class="lp-bg" aria-hidden="true" style="background-image:url('{{ lpCur.poster }}')"></span>
+        <img src="{{ lpCur.poster }}" alt="{{ lpCur.name }} landing page preview">
+        <span class="lp-chip">{{ lpCur.chip }}</span>
+        <span class="lp-play">View demo <b aria-hidden="true">↗</b></span>
+      </a>
+      <div class="lp-info" style="background:{{ lpCur.bg }};color:{{ lpCur.fg }}">
+        <div style="display:flex;justify-content:space-between;gap:10px;font:500 12px 'Geist',sans-serif;opacity:.75"><span>{{ lpCur.n }}</span><span>{{ lpCur.cat }}</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font:500 clamp(38px,4vw,62px)/.95 'Geist',sans-serif;letter-spacing:-.025em">{{ lpCur.name }}</div>
+          <div style="font:500 14px 'Geist',sans-serif;opacity:.8">{{ lpCur.type }}</div>
+        </div>
+        <p style="margin:0;font-size:16px;line-height:1.5;text-wrap:pretty">{{ lpCur.d }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ lpCur.tags }}" as="tg" hint-placeholder-count="3"><span style="padding:6px 10px;border-radius:999px;border:1px solid currentColor;font:500 11px 'Geist',sans-serif;opacity:.8">{{ tg }}</span></sc-for>
+        </div>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+          <a class="lp-btn" href="{{ lpCur.href }}" data-cursor="open ↗" style="background:{{ lpCur.fg }};color:{{ lpCur.bg }}">View demo <span aria-hidden="true">↗</span></a>
+          <span style="font:400 11px 'Geist',sans-serif;opacity:.65">Opens a live demo · switch Web / Mobile inside</span>
+        </div>
+      </div>
+    </div>
+    <div data-reveal class="lp-tabs" role="tablist" aria-label="Landing page examples" onKeyDown="{{ lpKey }}">
+      <sc-for list="{{ lpItems }}" as="it" hint-placeholder-count="5">
+        <button type="button" role="tab" class="lp-tab" id="{{ it.tabId }}" aria-selected="{{ it.sel }}" aria-controls="lp-panel" sc-camel-tab-index="{{ it.tabIndex }}" data-cursor="preview" onClick="{{ it.pick }}"><img src="{{ it.poster }}" alt="" loading="lazy"><span class="lp-tabname">{{ it.name }}</span><span class="lp-tabkind">{{ it.type }}</span></button>
+      </sc-for>
+    </div>
   </div>
 </section>
 
@@ -369,6 +436,20 @@ const FILES = [
   { co: 'Navcore', role: 'Product Designer (Contract)', yrs: 'Feb — Jul 2022', loc: 'Bandung', stamp: 'NEXTFLOW DS', bg: '#c9d3e8', pts: ['Designed the NextFlow business process automation ecosystem (Process Designer, Business Analytics Monitoring, Task Manager) and a full-stack app builder platform (Next API, Next Flow, Next ID).', 'Owned visual design, prototyping, and the NextFlow Design System; ran daily stand-ups, design sprints, and weekly syncs with business, product, and engineering.'] },
   { co: 'PanenPlaza', role: 'Chief Product Officer', yrs: 'Apr 2021 — Feb 2022', loc: 'Surakarta', stamp: 'MVP ZERO → ONE', bg: '#cfe0c6', pts: ['Led a quick-commerce MVP end to end, starting with market research and FGDs with farmers and traditional market stakeholders.', 'Translated business flows into user flows, use case diagrams, and information architecture; built a design system for front-end handoff, ran A/B tests, and managed the Jira backlog.'] }
 ];
+// Landing-page portfolio: live demos live in demos/<id>/ (shell + site.html), posters in assets/lp/.
+const LP_CATS = { cafe: 'Cafés', sport: 'Sports', fashion: 'Fashion', corp: 'Corporate' };
+const LANDING = [
+  { id: 'sanurhasta', name: 'Sanurhasta Mitra', cat: 'corp', type: 'Group company · company profile', bg: '#e6dcc6', fg: '#2a2216',
+    d: 'A bilingual company profile for a listed group in hotels, property development and land banking across Bali and Lombok: business units, investor relations and governance, with smooth page transitions.', tags: ['Company profile', 'ID / EN', 'Multi-page'] },
+  { id: 'elevate', name: 'Elevate Coffee', cat: 'cafe', type: 'Café & community club', bg: '#1a1814', fg: '#f3f0e8',
+    d: 'Where machines, movement and coffee meet. A café and clubhouse for drivers, riders and runners: menu, events and the space on one scroll, built to turn visitors into regulars.', tags: ['F&B', 'Community', 'Mobile menu'] },
+  { id: 'first-floor', name: 'First Floor', cat: 'cafe', type: 'Coffee shop & roastery', bg: '#d9cfb8', fg: '#1a1814',
+    d: 'A warm, editorial site for a neighbourhood coffee shop and roastery: what is brewing, the beans, the space and how to find it.', tags: ['F&B', 'Editorial', 'Roastery'] },
+  { id: 'padel-me', name: 'Padel Me', cat: 'sport', type: 'Indoor padel club', bg: '#2f6b3a', fg: '#f3f0e8',
+    d: 'An energetic landing page for an indoor padel club: courts, coaching, pricing and a clear path to booking a slot.', tags: ['Sports', 'Booking CTA', 'Motion'] },
+  { id: 'dynare', name: 'Dynaré', cat: 'fashion', type: 'Activewear brand · e-commerce', bg: '#161d38', fg: '#f3f0e8',
+    d: 'A fashion storefront for an activewear brand: lookbook-style collections, product detail and a cart flow, designed to sell the feeling before the fabric.', tags: ['E-commerce', 'Lookbook', 'Catalogue'] }
+];
 const POPS = { run: 'OFF THE DESK', pod: 'PODCAST · ON AIR', plug: 'FIGMA COMMUNITY' };
 
 const QUOTES = ["I design the experience, then I build what’s behind it.","A working prototype settles more debates than a deck.","Systems first. Pixels second. Shipping always.","If it can’t be built, it isn’t designed yet.","Research tells me where to point the code."];
@@ -382,7 +463,7 @@ const HAND = [
 const STAGES = ['Idea', 'Prototype', 'Experience', 'Frontend', 'Data'];
 
 class Component extends DCLogic {
-  state = { nav: 'top', sc: -1, scHover: -1, hover: -1, file: -1, lastFile: 0, pop: '', lastPop: 'run', playing: false, video: false, handHover: -1, apps: false, qi: 0, reel: 'run', sound: false, clip: '', caseHover: 0, fpage: 0, cs: -1, lastCs: 0 };
+  state = { lp: 0, lpCat: 'all', nav: 'top', sc: -1, scHover: -1, hover: -1, file: -1, lastFile: 0, pop: '', lastPop: 'run', playing: false, video: false, handHover: -1, apps: false, qi: 0, reel: 'run', sound: false, clip: '', caseHover: 0, fpage: 0, cs: -1, lastCs: 0 };
   componentDidUpdate() {
     this.observeReveals();
     document.documentElement.style.overflow = (this.state.file >= 0 || this.state.cs >= 0 || this.state.sc >= 0) ? 'hidden' : '';
@@ -390,7 +471,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.coarse = matchMedia('(pointer:coarse)').matches;
     this.setupSmoothScroll(); this.setupReveal();
-    this.onNavScroll = () => { let a = 'top'; for (const id of ['work', 'files', 'play', 'hi']) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) a = id; } if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) a = 'hi'; if (a !== this.state.nav) this.setState({ nav: a }); };
+    this.onNavScroll = () => { let a = 'top'; for (const id of ['work', 'landing', 'files', 'play', 'hi']) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) a = id; } if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) a = 'hi'; if (a !== this.state.nav) this.setState({ nav: a }); };
     addEventListener('scroll', this.onNavScroll, { passive: true }); addEventListener('load', this.onNavScroll); this.onNavScroll(); setTimeout(this.onNavScroll, 300);
     this.m = { x: innerWidth / 2, y: innerHeight / 2 }; this.c = { ...this.m };
     this.sy = scrollY; this.vel = 0; this.mq = 0; this.dir = 1; this.fn = 0; this.lastClock = -9; this.nextBlink = 2; this.lastPct = -1; this.lastSp = -1; this.lastAct = -1;
@@ -534,6 +615,25 @@ class Component extends DCLogic {
     if (this.clock && t - this.lastClock > 1) { this.lastClock = t; this.clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }); }
   }
   openCase(i) { const r = document.querySelector('[data-reader]'); if (r) r.scrollTop = 0; this.setState({ cs: i, lastCs: i }); }
+  lpVals() {
+    const s = this.state, list = LANDING.filter(x => s.lpCat === 'all' || x.cat === s.lpCat);
+    const cur = list.find(x => x.id === LANDING[s.lp].id) ? LANDING[s.lp] : list[0], ci = list.indexOf(cur);
+    const pick = x => this.setState({ lp: LANDING.indexOf(x) });
+    const pad = n => String(n).padStart(2, '0');
+    return {
+      lpTotal: LANDING.length,
+      lpCats: [['all', 'All']].concat(Object.entries(LP_CATS)).map(([k, label]) => ({ label, n: k === 'all' ? LANDING.length : LANDING.filter(x => x.cat === k).length, on: String(s.lpCat === k),
+        pick: () => { const f = LANDING.filter(x => k === 'all' || x.cat === k); this.setState(st => ({ lpCat: k, lp: f.some(x => LANDING.indexOf(x) === st.lp) ? st.lp : LANDING.indexOf(f[0]) })); } })),
+      lpCur: { ...cur, href: 'demos/' + cur.id + '/', poster: 'assets/lp/' + cur.id + '.jpg', tabId: 'lp-tab-' + cur.id, n: pad(ci + 1) + ' / ' + pad(list.length), cat: LP_CATS[cur.cat], chip: 'LANDING PAGE · ' + LP_CATS[cur.cat].toUpperCase() },
+      lpItems: list.map(x => ({ ...x, tabId: 'lp-tab-' + x.id, poster: 'assets/lp/' + x.id + '.jpg', sel: String(x === cur), tabIndex: x === cur ? 0 : -1, pick: () => pick(x) })),
+      lpKey: e => {
+        const k = e.key, last = list.length - 1;
+        const j = k === 'ArrowRight' || k === 'ArrowDown' ? (ci + 1) % list.length : k === 'ArrowLeft' || k === 'ArrowUp' ? (ci + last) % list.length : k === 'Home' ? 0 : k === 'End' ? last : -1;
+        if (j < 0) return; e.preventDefault(); pick(list[j]);
+        setTimeout(() => { const b = document.getElementById('lp-tab-' + list[j].id); if (b) b.focus(); }, 0);
+      }
+    };
+  }
   caseVals() {
     const s = this.state, c = CASES[s.lastCs], open = s.cs >= 0, nx = (s.lastCs + 1) % CASES.length;
     return {
@@ -578,6 +678,7 @@ class Component extends DCLogic {
       podVid: PODCAST_CLIP, podOp: s.podOn ? 1 : 0,
       podEnter: () => { const v = document.querySelector('[data-podvid]'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } this.setState({ podOn: true }); },
       podLeave: () => { const v = document.querySelector('[data-podvid]'); if (v) v.pause(); this.setState({ podOn: false }); },
+      ...this.lpVals(),
       ...this.caseVals(),
       ...this.pageVals(F, mobV),
       files: FILES.map((f, i) => ({ ...f, n: '0' + (i + 1), mt: i ? '-120px' : '0px', tabX: (i * 15) + '%',
@@ -622,7 +723,7 @@ class Component extends DCLogic {
       }),
       vidOn: !!s.video, openVideo: () => this.setState({ video: true }), closeVideo: () => this.setState({ video: false }),
       vidOp: s.video ? 1 : 0, vidPe: s.video ? 'auto' : 'none', vidTf: s.video ? 'scale(1) translateY(0px)' : 'scale(.85) translateY(40px)',
-      navItems: [['work', 'Work', 'go'], ['files', 'Files', 'go'], ['play', 'After hours', 'go'], ['hi', 'Say hi', 'hi!']].map(([id, label, cur]) => { const on = s.nav === id; return { href: '#' + id, label, cur, bg: on ? '#e0582c' : (id === 'hi' ? '#f3f0e8' : 'transparent'), fg: on || id === 'hi' ? '#1a1814' : '#f3f0e8' }; }),
+      navItems: [['work', 'Work', 'go'], ['landing', 'Landing', 'go'], ['files', 'Files', 'go'], ['play', 'After hours', 'go'], ['hi', 'Say hi', 'hi!']].map(([id, label, cur]) => { const on = s.nav === id; return { href: '#' + id, label, cur, bg: on ? '#e0582c' : (id === 'hi' ? '#f3f0e8' : 'transparent'), fg: on || id === 'hi' ? '#1a1814' : '#f3f0e8' }; }),
       playIcon: s.playing ? '❚❚' : '▶', playLabel: s.playing ? 'pause' : 'play'
     };
   }
